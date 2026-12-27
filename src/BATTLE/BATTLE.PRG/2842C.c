@@ -532,21 +532,23 @@ void func_800918E8(int arg0)
     }
 }
 
-void* func_8009195C(int arg0)
+void* getGeometryObject(int index)
 {
     if (vs_battle_roomData.geometrySection != NULL) {
-        int v1 = *vs_battle_roomData.geometrySection;
-        int* a1 = vs_battle_roomData.geometrySection + 1;
-        if ((arg0 >= 0) && (arg0 < v1)) {
-            return a1 + (arg0 * 16);
+        int count = *vs_battle_roomData.geometrySection;
+        int* objects = vs_battle_roomData.geometrySection + 1;
+
+        if ((index >= 0) && (index < count)) {
+            return objects + (index * 16);
         }
     }
+
     return NULL;
 }
 
 int showGeometryObject(int arg0)
 {
-    int* temp_v0 = func_8009195C(arg0);
+    int* temp_v0 = getGeometryObject(arg0);
     if (temp_v0 != NULL) {
         *temp_v0 &= ~0x100;
         return 1;
@@ -556,7 +558,7 @@ int showGeometryObject(int arg0)
 
 int hideGeometryObject(int arg0)
 {
-    int* temp_v0 = func_8009195C(arg0);
+    int* temp_v0 = getGeometryObject(arg0);
     if (temp_v0 != NULL) {
         *temp_v0 |= 0x100;
         return 1;
@@ -566,8 +568,8 @@ int hideGeometryObject(int arg0)
 
 int swapGeometryFlags(int arg0, int arg1)
 {
-    int* temp_s0 = func_8009195C(arg0);
-    int* temp_a1 = func_8009195C(arg1);
+    int* temp_s0 = getGeometryObject(arg0);
+    int* temp_a1 = getGeometryObject(arg1);
 
     if ((temp_s0 != NULL) && (temp_a1 != NULL)) {
         int temp_a0 = *temp_s0;
@@ -580,7 +582,7 @@ int swapGeometryFlags(int arg0, int arg1)
 
 int adjustGeometryObjectDepth(int index, int amount)
 {
-    u_short* object = func_8009195C(index);
+    u_short* object = getGeometryObject(index);
 
     if (object != NULL) {
         object[1] += amount;
@@ -598,7 +600,7 @@ int adjustGeometryObjectDepth(int index, int amount)
  */
 int cullGeometryObject(int id)
 {
-    int* temp_v0 = func_8009195C(id);
+    int* temp_v0 = getGeometryObject(id);
     if (temp_v0 != NULL) {
         *temp_v0 |= 0x1000;
         return 1;
@@ -965,7 +967,7 @@ void func_800927AC(D_800F1DD8_t* arg0)
         elem->unk8 = *ids;
         elem->unk4 = script;
         if (elem->unk8 >= 0) {
-            int* entry = func_8009195C(elem->unk8);
+            int* entry = getGeometryObject(elem->unk8);
             elem->unk0 = entry;
             if (entry != NULL) {
                 setVector(&elem->unkC, entry[1] * 16, entry[2] * 16, entry[3] * 16);
@@ -1402,7 +1404,7 @@ void func_800938AC(int arg0)
 void func_80093914(int arg0)
 {
     int* base = vs_battle_roomData.geometrySection;
-    int* entry = func_8009195C(arg0);
+    int* entry = getGeometryObject(arg0);
     int* block;
     int n0;
     int n1;
@@ -2905,7 +2907,7 @@ VS_HIDDEN(setParticleEffectSound);
 VS_HIDDEN(setBackgroundOffset);
 VS_HIDDEN(renderBackground);
 VS_HIDDEN(func_800918E8);
-VS_HIDDEN(func_8009195C);
+VS_HIDDEN(getGeometryObject);
 VS_HIDDEN(showGeometryObject);
 VS_HIDDEN(hideGeometryObject);
 VS_HIDDEN(swapGeometryFlags);

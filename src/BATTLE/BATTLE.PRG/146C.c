@@ -16552,7 +16552,7 @@ void func_8008C538(void)
         temp_s3 = vs_battle_roomData.header.cloudstoneSectionLen / sizeof(MpdCloudstone);
         var_s2 = vs_battle_roomData.cloudstoneSection;
         for (i = 0; i < temp_s3; ++i, ++var_s2) {
-            temp_v0 = func_8009195C(var_s2->geometryId);
+            temp_v0 = getGeometryObject(var_s2->geometryId);
             if (temp_v0 != NULL) {
                 if (var_s2->stopped) {
                     temp_v0[0] |= 0x100;
@@ -16601,7 +16601,7 @@ void func_8008C6B4(int arg0, int arg1)
                 temp_s0->pathDirection = 1;
                 ++temp_s0->toWaypoint;
             }
-            temp_v0_5 = func_8009195C(temp_s0->geometryId);
+            temp_v0_5 = getGeometryObject(temp_s0->geometryId);
             if (temp_v0_5 != NULL) {
                 temp_v0_5[1] = temp_s0->x / ONE;
                 temp_v0_5[2] = -(temp_s0->y / ONE);
@@ -16709,7 +16709,7 @@ int func_8008C8A8(void)
                 }
             }
 
-            scene = func_8009195C(object->geometryId);
+            scene = getGeometryObject(object->geometryId);
 
             if (scene != NULL) {
                 int y;
@@ -16722,7 +16722,7 @@ int func_8008C8A8(void)
                 scene[0] &= ~0x100;
             }
         } else {
-            scene = func_8009195C(object->geometryId);
+            scene = getGeometryObject(object->geometryId);
 
             if (scene != NULL) {
                 scene[0] |= 0x100;
@@ -16757,7 +16757,7 @@ void func_8008CEB0(void)
         int coordinate;
         int y;
 
-        if (object->stopped || func_8009195C(object->geometryId) == NULL) {
+        if (object->stopped || getGeometryObject(object->geometryId) == NULL) {
             continue;
         }
         cell = getRoomTile(object->x / (ONE * 128), object->z / (ONE * 128), 0);
@@ -17315,7 +17315,7 @@ void setCloudstoneMoving(int index, int moving)
     if (temp_s0 != NULL) {
         temp_s0 = &vs_battle_roomData.cloudstoneSection[index];
         temp_s0->stopped = moving - 1;
-        temp_v0 = func_8009195C(temp_s0->geometryId);
+        temp_v0 = getGeometryObject(temp_s0->geometryId);
         if (temp_v0 != NULL) {
             if (!temp_s0->stopped) {
                 *temp_v0 &= ~0x100;
