@@ -3097,7 +3097,7 @@ void func_8006FB48(void)
 {
     if (getStateFlag(0xAB) > 2) {
         if (lootListHead != NULL) {
-            func_800CB158(lootListHead);
+            openLootMenuFromList(lootListHead);
             D_800F196C = 2;
             cameraMode = 12;
             func_8006C39C();
@@ -8341,7 +8341,7 @@ void func_8007B764(void)
 {
     if ((getStateFlag(0xAB)) >= 3) {
         if (lootListHead != NULL) {
-            func_800CB158(lootListHead);
+            openLootMenuFromList(lootListHead);
             cameraMode = 4;
             func_8007B410();
             return;
@@ -8472,7 +8472,7 @@ void showMiscLoot(int firstId, int firstCount, int secondId, int secondCount)
     }
     if (lootListHead != NULL) {
         D_800F1860 = 1;
-        func_800CB158(lootListHead);
+        openLootMenuFromList(lootListHead);
         cameraMode = 4;
         func_8007B410();
         return;

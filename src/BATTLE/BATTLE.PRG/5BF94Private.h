@@ -15,7 +15,7 @@ void func_800CAB40(void);
 void func_800CB23C(void);
 vs_MenuResult* getMenuResult(void);
 void freeMenuItems(void);
-void func_800CB158(vs_LootListNode*);
+void openLootMenuFromList(vs_LootListNode*);
 void func_800CB18C(vs_Loot*);
 void func_800CB1C0(int);
 void setArtAndAbilityToUnlock(int art, int battleAbility);

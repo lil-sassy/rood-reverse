@@ -3634,9 +3634,9 @@ void freeMenuItems(void)
     }
 }
 
-void func_800CB158(vs_LootListNode* arg0)
+void openLootMenuFromList(vs_LootListNode* head)
 {
-    D_800EB9C4 = arg0;
+    D_800EB9C4 = head;
     D_800EB9C8 = NULL;
     openMenu(0xC, 2);
 }
@@ -8604,7 +8604,7 @@ VS_HIDDEN(func_800CAB40);
 VS_HIDDEN(func_800CB23C);
 VS_HIDDEN(getMenuResult);
 VS_HIDDEN(freeMenuItems);
-VS_HIDDEN(func_800CB158);
+VS_HIDDEN(openLootMenuFromList);
 VS_HIDDEN(func_800CB18C);
 VS_HIDDEN(func_800CB1C0);
 VS_HIDDEN(setArtAndAbilityToUnlock);
